@@ -17,6 +17,7 @@ export interface PlayerState extends GameObject {
   isDead: boolean;
   isGroundPounding: boolean;
   powerUp: PowerUpState;
+  facing: 'left' | 'right';
 }
 
 export enum BlockType {

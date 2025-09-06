@@ -156,16 +156,39 @@ const Player: React.FC<PlayerProps> = ({ player }) => (
       width: player.size.width,
       height: player.size.height,
       transform: `
-        ${player.velocity.x < 0 ? 'scaleX(-1)' : 'scaleX(1)'} 
+        ${player.facing === 'left' ? 'scaleX(-1)' : 'scaleX(1)'} 
         ${player.isGroundPounding ? 'scaleY(0.8) translateY(15%)' : ''}
       `,
-      transition: 'transform 75ms ease-out, height 150ms ease-in-out, top 150ms ease-in-out',
+      transition: 'transform 75ms ease-out, height 150ms ease-in-out',
     }}
   >
     {/* Hat */}
     <div className="absolute w-full h-1/2 bg-red-600 rounded-t-md"></div>
+    {/* Hat brim (front indicator) */}
+    <div
+      className="absolute bg-red-700"
+      style={{
+        top: '38%',
+        right: '-8%',
+        width: '22%',
+        height: '8%',
+        borderTopRightRadius: '4px',
+        borderBottomRightRadius: '4px',
+      }}
+    />
     {/* Face */}
     <div className="absolute top-1/2 w-full h-1/2 bg-yellow-300"></div>
+    {/* Eye (front side) */}
+    <div
+      className="absolute bg-black"
+      style={{
+        top: '58%',
+        right: '14%',
+        width: '10%',
+        height: '12%',
+        borderRadius: '50%'
+      }}
+    />
     {/* Overalls */}
     <div className="absolute top-3/4 w-full h-1/4 bg-blue-600"></div>
   </div>
@@ -304,6 +327,7 @@ export default function App() {
     isDead: false,
     isGroundPounding: false,
     powerUp: 'none',
+    facing: 'right',
   });
   const [blocks, setBlocks] = useState<BlockState[]>([]);
   const [enemies, setEnemies] = useState<EnemyState[]>([]);
@@ -323,6 +347,7 @@ export default function App() {
         isDead: false,
         isGroundPounding: false,
         powerUp: 'none',
+        facing: 'right',
     });
     setBlocks(initialBlocks);
     setEnemies(initialEnemies);
@@ -347,6 +372,7 @@ export default function App() {
 
         let newVel: Vector2D = { ...p.velocity };
         let newIsGroundPounding = p.isGroundPounding;
+        let newFacing: 'left' | 'right' = p.facing;
 
         if (keys.down && !p.onGround && !p.isGroundPounding) {
             newIsGroundPounding = true;
@@ -356,8 +382,14 @@ export default function App() {
             newVel.x = 0;
             newVel.y = PLAYER_GROUND_POUND_SPEED;
         } else {
-            if (keys.left) newVel.x = -PLAYER_SPEED;
-            else if (keys.right) newVel.x = PLAYER_SPEED;
+            if (keys.left) {
+                newVel.x = -PLAYER_SPEED;
+                newFacing = 'left';
+            }
+            else if (keys.right) {
+                newVel.x = PLAYER_SPEED;
+                newFacing = 'right';
+            }
             else newVel.x = 0;
 
             if (keys.up && p.onGround) {
@@ -492,7 +524,7 @@ export default function App() {
         const targetCameraX = newPos.x - VIEWPORT_WIDTH / 2;
         setCameraX(Math.max(0, Math.min(targetCameraX, LEVEL_WIDTH - VIEWPORT_WIDTH)));
 
-        return { ...p, position: newPos, velocity: newVel, onGround, isGroundPounding: newIsGroundPounding };
+        return { ...p, position: newPos, velocity: newVel, onGround, isGroundPounding: newIsGroundPounding, facing: newFacing };
     });
 
     setEnemies(prevEnemies => {

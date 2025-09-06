@@ -11,7 +11,7 @@ export const LEVEL_HEIGHT = TILE_SIZE * LEVEL_HEIGHT_TILES;
 
 
 export const GRAVITY = 0.8;
-export const PLAYER_JUMP_STRENGTH = -18;
+export const PLAYER_JUMP_STRENGTH = -22;
 export const PLAYER_SPEED = 6;
 export const TERMINAL_VELOCITY = 15;
 export const PLAYER_GROUND_POUND_SPEED = 25;
