@@ -1,0 +1,15 @@
+{
+  "slug": "super-react-brothers",
+  "title": "슈퍼 리액트 브라더스",
+  "emoji": "🍄",
+  "category": "플랫포머",
+  "description": "React로 만든 마리오풍 횡스크롤 플랫포머",
+  "longDescription": "점프해서 블록을 부수고 적을 밟으며 앞으로 나아가는 고전 횡스크롤 플랫포머입니다. React와 TypeScript로 처음부터 직접 만들었습니다. 익숙한 조작감으로 스테이지 끝의 깃발까지 달려보세요.",
+  "techStack": [
+    "React",
+    "TypeScript",
+    "Vite"
+  ],
+  "createdAt": "2025-09",
+  "featured": false
+}
